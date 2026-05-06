@@ -61,6 +61,15 @@
     --shadow-card: 0 4px 24px -4px hsl(220 40% 10% / 0.08);
     --shadow-card-hover: 0 12px 40px -8px hsl(220 40% 10% / 0.15);
     --shadow-glow-orange: 0 0 30px hsl(25 100% 50% / 0.3);
+
+    /* Panel tokens — light mode */
+    --panel-bg: 220 30% 97%;
+    --panel-sidebar: 220 25% 98%;
+    --panel-card: 0 0% 100%;
+    --panel-border: 220 20% 88%;
+    --panel-text: 220 40% 12%;
+    --panel-text-muted: 220 15% 45%;
+    --panel-hover: 220 20% 94%;
   }
 
   .dark {
@@ -83,6 +92,15 @@
     --border: 220 40% 18%;
     --input: 220 40% 18%;
     --ring: 220 85% 55%;
+
+    /* Panel tokens — dark mode */
+    --panel-bg: 220 85% 6%;
+    --panel-sidebar: 220 85% 5%;
+    --panel-card: 220 60% 10%;
+    --panel-border: 220 40% 18%;
+    --panel-text: 220 10% 95%;
+    --panel-text-muted: 220 10% 50%;
+    --panel-hover: 220 40% 14%;
   }
 }
 
@@ -164,4 +182,94 @@
   .section-padding {
     @apply py-20 md:py-28 px-4 md:px-6;
   }
+
+  /* Theme-aware panel utilities */
+  .panel-bg       { background: hsl(var(--panel-bg)); }
+  .panel-sidebar  { background: hsl(var(--panel-sidebar)); }
+  .panel-card     { background: hsl(var(--panel-card)); }
+  .panel-border   { border-color: hsl(var(--panel-border)); }
+  .panel-text     { color: hsl(var(--panel-text)); }
+  .panel-muted    { color: hsl(var(--panel-text-muted)); }
+}
+
+/* ─── Global light-mode overrides ───────────────────────────────────────────
+   All panel pages use hardcoded Tailwind white-opacity utilities designed for
+   dark mode. In light mode we remap them so text is visible and cards have
+   proper contrast without touching every component file.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root:not(.dark) {
+  /* text-white → near-black */
+  --tw-text-opacity: 1;
+}
+
+:root:not(.dark) .text-white          { color: hsl(220 40% 10%) !important; }
+:root:not(.dark) .text-white\/80      { color: hsl(220 40% 20%) !important; }
+:root:not(.dark) .text-white\/70      { color: hsl(220 30% 30%) !important; }
+:root:not(.dark) .text-white\/60      { color: hsl(220 20% 35%) !important; }
+:root:not(.dark) .text-white\/50      { color: hsl(220 15% 42%) !important; }
+:root:not(.dark) .text-white\/40      { color: hsl(220 12% 50%) !important; }
+:root:not(.dark) .text-white\/30      { color: hsl(220 10% 60%) !important; }
+:root:not(.dark) .text-white\/25      { color: hsl(220 10% 65%) !important; }
+:root:not(.dark) .text-white\/20      { color: hsl(220 8% 70%)  !important; }
+
+/* bg-white/N → light gray tints */
+:root:not(.dark) .bg-white\/5         { background-color: hsl(220 20% 97%)  !important; }
+:root:not(.dark) .bg-white\/8         { background-color: hsl(220 20% 95%)  !important; }
+:root:not(.dark) .bg-white\/10        { background-color: hsl(220 18% 93%)  !important; }
+:root:not(.dark) .bg-white\/15        { background-color: hsl(220 16% 91%)  !important; }
+:root:not(.dark) .bg-white\/20        { background-color: hsl(220 14% 89%)  !important; }
+:root:not(.dark) .bg-white\/85        { background-color: hsl(0 0% 98%)     !important; }
+
+/* border-white/N → light gray borders */
+:root:not(.dark) .border-white\/5     { border-color: hsl(220 20% 90%) !important; }
+:root:not(.dark) .border-white\/10    { border-color: hsl(220 18% 86%) !important; }
+:root:not(.dark) .border-white\/15    { border-color: hsl(220 16% 82%) !important; }
+:root:not(.dark) .border-white\/20    { border-color: hsl(220 14% 78%) !important; }
+
+/* hover states */
+:root:not(.dark) .hover\:bg-white\/5:hover  { background-color: hsl(220 20% 95%) !important; }
+:root:not(.dark) .hover\:bg-white\/8:hover  { background-color: hsl(220 20% 93%) !important; }
+:root:not(.dark) .hover\:bg-white\/10:hover { background-color: hsl(220 18% 91%) !important; }
+:root:not(.dark) .hover\:text-white:hover   { color: hsl(220 40% 8%) !important; }
+
+/* placeholder */
+:root:not(.dark) .placeholder\:text-white\/25::placeholder { color: hsl(220 12% 60%) !important; }
+:root:not(.dark) .placeholder\:text-white\/20::placeholder { color: hsl(220 10% 65%) !important; }
+
+/* focus rings */
+:root:not(.dark) .focus\:bg-white\/8:focus { background-color: hsl(220 20% 95%) !important; }
+
+/* page backgrounds */
+:root:not(.dark) .bg-\[hsl\(220\,85\%\,6\%\)\]  { background-color: hsl(220 20% 97%) !important; }
+:root:not(.dark) .bg-\[hsl\(220\,85\%\,8\%\)\]  { background-color: hsl(220 20% 97%) !important; }
+:root:not(.dark) .bg-\[hsl\(220\,85\%\,10\%\)\] { background-color: hsl(220 20% 97%) !important; }
+:root:not(.dark) .bg-\[hsl\(220\,85\%\,12\%\)\] { background-color: hsl(220 20% 97%) !important; }
+
+/* Modal / Drawer / Panel inline-style background override for light mode.
+   Components use style={{ background: "rgba(8,16,40,...)" }} which can't be
+   overridden by class selectors alone. We use a CSS variable fallback instead. */
+:root {
+  --modal-bg: rgba(8, 16, 40, 0.97);
+  --drawer-bg: rgba(8, 16, 40, 0.98);
+  --modal-bg-light: rgba(8, 16, 40, 0.95);
+}
+:root:not(.dark) {
+  --modal-bg: rgba(255, 255, 255, 0.99);
+  --drawer-bg: rgba(248, 249, 252, 0.99);
+  --modal-bg-light: rgba(255, 255, 255, 0.98);
+}
+
+/* Utility classes to replace inline styles in modals/drawers */
+.theme-modal  { background: var(--modal-bg)  !important; backdrop-filter: blur(24px); }
+.theme-drawer { background: var(--drawer-bg) !important; backdrop-filter: blur(24px); }
+
+/* Gradient card backgrounds used in VehicleSummaryCard / Dashboard vehicle card */
+:root:not(.dark) .from-\[hsl\(220\,85\%\,15\%\)\] { --tw-gradient-from: hsl(220 25% 94%) !important; }
+:root:not(.dark) .to-\[hsl\(220\,60\%\,10\%\)\]   { --tw-gradient-to:   hsl(220 20% 90%) !important; }
+
+/* Recharts tooltip dark bg in light mode */
+:root:not(.dark) .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: white !important;
+  border-color: hsl(220 18% 86%) !important;
+  color: hsl(220 40% 10%) !important;
 }
